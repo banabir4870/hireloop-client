@@ -41,11 +41,11 @@ const LoginPage = () => {
       });
 
       if (result.error) {
-        setError(result.error.message || 'Login failed');
+        setError(result.error.message || 'SignIn failed');
         return;
       }
 
-      setSuccess('Login successful!');
+      setSuccess('SignIn successful!');
       form.reset();
 
       setTimeout(() => {
@@ -80,7 +80,7 @@ const LoginPage = () => {
               Welcome back
             </h1>
             <p className="text-white/60">
-              Login to continue your journey.
+              SignIn to continue your journey.
             </p>
           </div>
 

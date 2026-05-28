@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@heroui/react';
 import Image from 'next/image';
+import { authClient, useSession } from '@/lib/auth-client';
+import { redirect, useRouter } from 'next/navigation';
 
 const navLinks = [
   {
@@ -20,8 +22,20 @@ const navLinks = [
   },
 ];
 
+
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const userData = authClient.useSession()
+  const user = userData.data?.user;
+
+
+  const handleSignOut = async () => {
+    await authClient.signOut();
+    redirect('/auth/signin')
+  }
+  console.log('user: ', user)
 
   return (
     <nav className="sticky top-0 z-50 bg-[#0B0B12]/80 backdrop-blur-xl">
@@ -55,21 +69,31 @@ const Navbar = () => {
 
             <div className="h-5 w-px bg-white/10" />
 
-            <Link
-              href="/auth/login"
-              className="font-medium text-violet-400 transition hover:text-violet-300"
-            >
-              Sign In
-            </Link>
+            {
+              user ?
+                <div className='flex gap-4 items-center'>
+                  <h1>{user?.name}</h1>
+                  <Button onClick={handleSignOut} variant='ghost'>Sign Out</Button>
+                </div>
+                :
+                <div className='flex gap-4 items-center'>
+                  <Link
+                    href="/auth/signin"
+                    className="font-medium text-violet-400 transition hover:text-violet-300"
+                  >
+                    Sign In
+                  </Link>
 
-            <Link href={'/auth/signup'}>
-              <Button
-                radius="lg"
-                className="bg-white px-6 font-semibold text-black"
-              >
-                Get Started
-              </Button>
-            </Link>
+                  <Link href={'/auth/signup'}>
+                    <Button
+                      radius="lg"
+                      className="bg-white px-6 font-semibold text-black"
+                    >
+                      Get Started
+                    </Button>
+                  </Link>
+                </div>
+            }
           </div>
 
           {/* MOBILE MENU BUTTON */}
@@ -119,7 +143,7 @@ const Navbar = () => {
             ))}
 
             <Link
-              href="/auth/login"
+              href="/auth/signin"
               className="block rounded-xl px-4 py-3 text-violet-400 transition hover:bg-white/5"
             >
               Sign In

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "motion/react"
 import {
   BriefcaseBusiness,
   Building2,
@@ -68,6 +69,7 @@ export default function StatsSection() {
             <br />
             find their dream positions.
           </h2>
+          <motion.p initial={{ scale: 0 }} animate={{ scale: 1 }}>Remote Jobs!</motion.p>
         </div>
 
         {/* Stats Cards */}

@@ -4,10 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button, FieldError, Input, Label, TextField } from '@heroui/react';
-import {
-  AiFillCheckCircle,
-  AiFillExclamationCircle,
-} from 'react-icons/ai';
+import { AiFillCheckCircle, AiFillExclamationCircle } from 'react-icons/ai';
 import { authClient } from '@/lib/auth-client';
 
 const SignupPage = () => {
@@ -54,10 +51,10 @@ const SignupPage = () => {
   return (
     <section className="flex min-h-screen items-center justify-center bg-[#050816] px-4 py-10">
 
-      <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl lg:grid-cols-2">
+      <div className="grid w-full max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-white/3 backdrop-blur-xl lg:grid-cols-2">
 
         {/* LEFT SIDE */}
-        <div className="hidden flex-col justify-between bg-gradient-to-br from-violet-600/20 to-fuchsia-500/10 p-10 lg:flex">
+        <div className="hidden flex-col justify-between bg-linear-to-br from-violet-600/20 to-fuchsia-500/10 p-10 lg:flex">
           <div>
             <Image
               src="/images/logo.png"
@@ -120,7 +117,7 @@ const SignupPage = () => {
                 {/* NAME */}
                 <div className="space-y-2">
                   <TextField isRequired name="name" type="text">
-                    <label className="text-sm text-white/70">Full Name</label>
+                    <label className="text-sm text-white/70">Full Name *</label>
                     <Input
                       name="name"
                       type="text"
@@ -138,7 +135,7 @@ const SignupPage = () => {
                 {/* EMAIL */}
                 <div className="space-y-2">
                   <TextField isRequired name="email" type="email">
-                    <label className="text-sm text-white/70">Email Address</label>
+                    <label className="text-sm text-white/70">Email Address *</label>
                     <Input
                       name="email"
                       type="email"
@@ -191,51 +188,51 @@ const SignupPage = () => {
                       }
                       return null;
                     }}>
-                  <label className="text-sm text-white/70">Password</label>
-                  <Input
-                    name="password"
-                    type="password"
-                    placeholder="Create a strong password"
-                    variant="bordered"
-                    radius="lg"
-                    size="lg"
-                    required
-                    className="text-white"
-                  />
-                </TextField>
+                    <label className="text-sm text-white/70">Password *</label>
+                    <Input
+                      name="password"
+                      type="password"
+                      placeholder="Create a strong password"
+                      variant="bordered"
+                      radius="lg"
+                      size="lg"
+                      required
+                      className="text-white"
+                    />
+                  </TextField>
 
-              </div>
+                </div>
 
-            </fieldset>
+              </fieldset>
 
-            {/* BUTTON */}
-            <Button
-              type="submit"
-              isLoading={loading}
-              className="h-14 w-full bg-white text-base font-semibold text-black"
-              radius="lg"
-            >
-              {loading ? 'Creating Account...' : 'Create Account'}
-            </Button>
-
-          </form>
-
-          {/* SIGN IN */}
-          <div className="mt-8 text-center">
-            <p className="text-white/50">
-              Already have an account?{' '}
-              <Link
-                href="/auth/login"
-                className="font-medium text-violet-400 hover:text-violet-300"
+              {/* BUTTON */}
+              <Button
+                type="submit"
+                isLoading={loading}
+                className="h-14 w-full bg-white text-base font-semibold text-black"
+                radius="lg"
               >
-                Sign In
-              </Link>
-            </p>
-          </div>
+                {loading ? 'Creating Account...' : 'Create Account'}
+              </Button>
 
+            </form>
+
+            {/* SIGN IN */}
+            <div className="mt-8 text-center">
+              <p className="text-white/50">
+                Already have an account?{' '}
+                <Link
+                  href="/auth/signin"
+                  className="font-medium text-violet-400 hover:text-violet-300"
+                >
+                  Sign In
+                </Link>
+              </p>
+            </div>
+
+          </div>
         </div>
       </div>
-    </div>
     </section >
   );
 };
