@@ -75,17 +75,7 @@ export default function StatsSection() {
           {stats.map((item) => (
             <div
               key={item.id}
-              className="
-                rounded-3xl
-                border border-white/10
-                bg-white/3
-                p-7
-                backdrop-blur-xl
-                transition-all duration-300
-                hover:-translate-y-1
-                hover:border-violet-500/40
-                hover:bg-white/5
-              "
+              className="rounded-3xl border border-white/10 bg-white/3 p-7 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/40 hover:bg-white/5"
             >
               {/* Icon */}
               <div className="mb-10 text-white/80">{item.icon}</div>

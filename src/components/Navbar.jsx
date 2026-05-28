@@ -26,21 +26,21 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 bg-[#0B0B12]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-24 w-11/12 md:w-10/12 items-center justify-between">
-        
+
         {/* LEFT SIDE LOGO */}
         <Link href="/" className="flex items-center gap-3">
           <Image
-                          src="/images/logo.png"
-                          alt="Programming Hero"
-                          width={170}
-                          height={50}
-                          className="object-contain"
-                        />
+            src="/images/logo.png"
+            alt="Programming Hero"
+            width={170}
+            height={50}
+            className="object-contain"
+          />
         </Link>
 
         {/* RIGHT SIDE */}
         <div className="flex items-center gap-4">
-          
+
           {/* DESKTOP MENU */}
           <div className="hidden items-center gap-8 rounded-2xl border border-white/10 bg-white/[0.03] px-7 py-4 backdrop-blur-xl md:flex">
             {navLinks.map((link) => (
@@ -56,20 +56,20 @@ const Navbar = () => {
             <div className="h-5 w-px bg-white/10" />
 
             <Link
-              href="/login"
+              href="/auth/login"
               className="font-medium text-violet-400 transition hover:text-violet-300"
             >
               Sign In
             </Link>
 
-            <Button
-              as={Link}
-              href="/register"
-              radius="lg"
-              className="bg-white px-6 font-semibold text-black"
-            >
-              Get Started
-            </Button>
+            <Link href={'/auth/signup'}>
+              <Button
+                radius="lg"
+                className="bg-white px-6 font-semibold text-black"
+              >
+                Get Started
+              </Button>
+            </Link>
           </div>
 
           {/* MOBILE MENU BUTTON */}
@@ -119,21 +119,21 @@ const Navbar = () => {
             ))}
 
             <Link
-              href="/login"
+              href="/auth/login"
               className="block rounded-xl px-4 py-3 text-violet-400 transition hover:bg-white/5"
             >
               Sign In
             </Link>
 
-            <Button
-              as={Link}
-              href="/register"
-              fullWidth
-              radius="lg"
-              className="mt-4 bg-white font-semibold text-black"
-            >
-              Get Started
-            </Button>
+            <Link href={'/auth/signup'}>
+              <Button
+                fullWidth
+                radius="lg"
+                className="mt-4 bg-white font-semibold text-black"
+              >
+                Get Started
+              </Button>
+            </Link>
           </div>
         </div>
       )}
