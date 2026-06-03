@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button, FieldError, Input, Label, TextField } from '@heroui/react';
+import { Description, Radio, RadioGroup } from "@heroui/react";
 import { AiFillCheckCircle, AiFillExclamationCircle } from 'react-icons/ai';
 import { authClient } from '@/lib/auth-client';
 
@@ -11,6 +12,7 @@ const SignupPage = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
+  const [role, setRole] = useState('seeker');
 
   const handleSignup = async (e) => {
     e.preventDefault();
@@ -31,6 +33,7 @@ const SignupPage = () => {
         email,
         password,
         name,
+        role,
         image,
       });
 
@@ -201,6 +204,29 @@ const SignupPage = () => {
                     />
                   </TextField>
 
+                </div>
+
+                {/* Role Selection */}
+                <div className="flex flex-col gap-4">
+                  <Label>Role</Label>
+                  <RadioGroup defaultValue="seeker" name="role" onChange={(value)=> setRole(value)} orientation="horizontal">
+                    <Radio value="seeker">
+                      <Radio.Control>
+                        <Radio.Indicator />
+                      </Radio.Control>
+                      <Radio.Content>
+                        <Label>Job Seeker</Label>
+                      </Radio.Content>
+                    </Radio>
+                    <Radio value="recruiter">
+                      <Radio.Control>
+                        <Radio.Indicator />
+                      </Radio.Control>
+                      <Radio.Content>
+                        <Label>Recruiter</Label>
+                      </Radio.Content>
+                    </Radio>
+                  </RadioGroup>
                 </div>
 
               </fieldset>
